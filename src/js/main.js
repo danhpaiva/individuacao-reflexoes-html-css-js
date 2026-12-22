@@ -10,8 +10,16 @@
       global.IndividuacaoTheme.init();
     }
 
+    if (global.IndividuacaoProgress && typeof global.IndividuacaoProgress.init === 'function') {
+      global.IndividuacaoProgress.init();
+    }
+
     if (global.IndividuacaoReveal && typeof global.IndividuacaoReveal.init === 'function') {
       global.IndividuacaoReveal.init();
+    }
+
+    if (global.IndividuacaoJournal && typeof global.IndividuacaoJournal.init === 'function') {
+      global.IndividuacaoJournal.init();
     }
   }
 

@@ -34,7 +34,9 @@ jobs:
             "src/css/base.css" \
             "src/css/sections.css" \
             "src/js/theme.js" \
+            "src/js/progress.js" \
             "src/js/reveal.js" \
+            "src/js/journal.js" \
             "src/js/main.js"
           do
             if [ ! -f "$file" ]; then
@@ -49,7 +51,9 @@ jobs:
         run: |
           echo "🔍 Validando JavaScript..."
           node --check src/js/theme.js
+          node --check src/js/progress.js
           node --check src/js/reveal.js
+          node --check src/js/journal.js
           node --check src/js/main.js
           echo "✅ JavaScript válido"
 
@@ -74,7 +78,9 @@ jobs:
             'href="src/css/base.css"' \
             'href="src/css/sections.css"' \
             'src="src/js/theme.js"' \
+            'src="src/js/progress.js"' \
             'src="src/js/reveal.js"' \
+            'src="src/js/journal.js"' \
             'src="src/js/main.js"'
           do
             if ! grep -q "$asset" index.html; then
