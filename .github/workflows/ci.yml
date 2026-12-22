@@ -14,86 +14,87 @@ jobs:
   validate:
     name: Validar código
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-      
+
       - name: Verificar estrutura de arquivos
         run: |
           echo "🔍 Verificando estrutura de arquivos..."
-          
-          # Arquivos obrigatórios
-          if [ ! -f "index.html" ]; then
-            echo "❌ index.html não encontrado"
-            exit 1
-          fi
-          
-          if [ ! -f "src/css/style.css" ]; then
-            echo "❌ src/css/style.css não encontrado"
-            exit 1
-          fi
-          
-          if [ ! -f "src/js/script.js" ]; then
-            echo "❌ src/js/script.js não encontrado"
-            exit 1
-          fi
-          
+
+          for file in \
+            "index.html" \
+            "src/css/tokens.css" \
+            "src/css/base.css" \
+            "src/css/sections.css" \
+            "src/js/theme.js" \
+            "src/js/reveal.js" \
+            "src/js/main.js"
+          do
+            if [ ! -f "$file" ]; then
+              echo "❌ $file não encontrado"
+              exit 1
+            fi
+          done
+
           echo "✅ Todos os arquivos obrigatórios existem"
-      
+
       - name: Validar sintaxe JavaScript
         run: |
           echo "🔍 Validando JavaScript..."
-          node --check src/js/script.js
+          node --check src/js/theme.js
+          node --check src/js/reveal.js
+          node --check src/js/main.js
           echo "✅ JavaScript válido"
-      
+
       - name: Verificar HTML básico
         run: |
           echo "🔍 Verificando HTML..."
-          
-          # Verificar DOCTYPE
+
           if ! grep -q "<!DOCTYPE html>" index.html; then
             echo "⚠️ DOCTYPE HTML5 não encontrado"
           fi
-          
-          # Verificar charset UTF-8
+
           if ! grep -q 'charset="UTF-8"' index.html; then
             echo "⚠️ Charset UTF-8 não encontrado"
           fi
-          
-          # Verificar viewport
+
           if ! grep -q 'name="viewport"' index.html; then
             echo "⚠️ Meta viewport não encontrado"
           fi
-          
-          # Verificar links para CSS e JS
-          if ! grep -q 'href="src/css/style.css"' index.html; then
-            echo "❌ Link para CSS não encontrado"
-            exit 1
-          fi
-          
-          if ! grep -q 'src="src/js/script.js"' index.html; then
-            echo "❌ Link para JavaScript não encontrado"
-            exit 1
-          fi
-          
+
+          for asset in \
+            'href="src/css/tokens.css"' \
+            'href="src/css/base.css"' \
+            'href="src/css/sections.css"' \
+            'src="src/js/theme.js"' \
+            'src="src/js/reveal.js"' \
+            'src="src/js/main.js"'
+          do
+            if ! grep -q "$asset" index.html; then
+              echo "❌ Referência não encontrada: $asset"
+              exit 1
+            fi
+          done
+
           echo "✅ HTML básico OK"
-      
+
       - name: Verificar idioma PT-BR
         run: |
           echo "🔍 Verificando idioma..."
-          
+
           if ! grep -q 'lang="pt-BR"' index.html; then
             echo "⚠️ Atributo lang='pt-BR' não encontrado"
           else
             echo "✅ Idioma PT-BR configurado"
           fi
-      
+
       - name: Resumo da validação
         run: |
           echo ""

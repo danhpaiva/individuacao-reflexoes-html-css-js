@@ -1,150 +1,176 @@
-# Individuação: Reflexões sobre autoconhecimento
+# Individuação — Reflexões sobre Autoconhecimento
 
-[![Deploy](https://github.com/SEU-USUARIO/individuacao-reflexoes-html-css-js/actions/workflows/deploy.yml/badge.svg)](https://github.com/SEU-USUARIO/individuacao-reflexoes-html-css-js/actions/workflows/deploy.yml)
-[![CI](https://github.com/SEU-USUARIO/individuacao-reflexoes-html-css-js/actions/workflows/ci.yml/badge.svg)](https://github.com/SEU-USUARIO/individuacao-reflexoes-html-css-js/actions/workflows/ci.yml)
+[![CI](https://github.com/danhpaiva/individuacao-reflexoes-html-css-js/actions/workflows/ci.yml/badge.svg)](https://github.com/danhpaiva/individuacao-reflexoes-html-css-js/actions/workflows/ci.yml)
+[![Deploy](https://github.com/danhpaiva/individuacao-reflexoes-html-css-js/actions/workflows/deploy.yml/badge.svg)](https://github.com/danhpaiva/individuacao-reflexoes-html-css-js/actions/workflows/deploy.yml)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-4a9d7f.svg)](LICENSE)
 
-Um site estático minimalista e introspectivo que explora o conceito junguiano de individuação através de perguntas reflexivas sobre identidade, autenticidade e aceitação.
+Site estático minimalista e introspectivo sobre o conceito junguiano de **individuação**, construído com HTML5, CSS3 e Vanilla JavaScript — sem frameworks, bundlers ou etapas de build.
 
-## 🌓 Conceito
+> "Você não é o centro do universo. E isso é profundamente libertador."
 
-> "Você não é o centro do universo — e isso é profundamente libertador."
+Inspirado pelo vídeo [Você não é o centro do universo (e isso é libertador)](https://www.youtube.com/watch?v=oRYGzRXYNwg), de [laetitia](https://www.youtube.com/@laetitia).
 
-Este projeto é uma experiência de leitura editorial que convida à reflexão sobre as diferentes facetas que compõem nossa identidade: quem tentamos parecer e quem realmente somos.
+---
 
-Inspirado pelo vídeo ["Você não é o centro do universo (e isso é libertador)"](https://www.youtube.com/@laetitia) da criadora de conteúdo laetitia, o site apresenta perguntas que nos convidam a integrar essas partes, em vez de rejeitá-las.
+## Sumário
 
-## ✨ Características
+- [Sobre o projeto](#sobre-o-projeto)
+- [Recursos e arquitetura](#recursos-e-arquitetura)
+- [Estrutura de arquivos](#estrutura-de-arquivos)
+- [Como executar](#como-executar)
+- [Paletas de cores](#paletas-de-cores)
+- [Reflexões incluídas](#reflexões-incluídas)
+- [Personalização](#personalização)
+- [CI/CD](#cicd)
+- [Licença](#licença)
+- [Créditos](#créditos)
 
-### Design
-- **Estética editorial minimalista** com amplo respiro visual
-- **Duas paletas de cores alternáveis**:
-  - **Modo Claro**: tons stone suaves e confortáveis
-  - **Modo Escuro**: cinza escuro profundo com toques dourados
-- **Tipografia refinada** via Google Fonts:
-  - `Lexend` para títulos e perguntas (moderna e otimizada para legibilidade)
-  - `Inter` para textos de apoio e navegação (sans-serif clean)
-- **Layout 100% responsivo** com design mobile-first
+---
 
-### Funcionalidades
-- **Alternância de tema** (Claro/Escuro) com persistência em `localStorage`
-- **Respeita preferências do sistema** (`prefers-color-scheme`)
-- **Animações sutis de fade-in** com `Intersection Observer`
-- **Suporte a `prefers-reduced-motion`** para acessibilidade
-- **Semântica HTML5** com tags apropriadas (`header`, `main`, `section`, `blockquote`, `footer`)
-- **Contraste de cores acessível** e foco visível para navegação por teclado
+## Sobre o projeto
 
-### Tecnologias
-- **HTML5** semântico
-- **CSS3** com variáveis customizadas (`:root`) e `clamp()` para tipografia fluida
-- **Vanilla JavaScript** (ES6+) sem dependências externas
-- **Google Fonts** (única dependência externa)
-- **Zero build step** — abra o `index.html` e está pronto
+O projeto oferece uma experiência de leitura editorial serena, com amplo respiro visual e foco no texto. A página reúne perguntas que convidam à auto-observação e à integração das diferentes facetas que nos compõem — aceitando o que mostramos ao mundo e o que preferimos manter em silêncio.
 
-## 📂 Estrutura
+## Recursos e arquitetura
 
-```
+### Interface e design
+- **Arquitetura modular em CSS** separada em tokens (`tokens.css`), base (`base.css`) e seções (`sections.css`), carregados em paralelo sem `@import`.
+- **Dois temas alternáveis** (Claro e Escuro) com paletas suaves em tons de verde, persistência em `localStorage` e respeito a `prefers-color-scheme`.
+- **Aplicação do tema antes do primeiro paint** via script inline leve, com `background-color` coerente e atualização de `<meta name="theme-color">`, evitando flash visual sem bloquear a renderização.
+- **Tipografia fluida** com `clamp()` via Google Fonts (`Lexend` para títulos e perguntas; `Inter` para textos de apoio), carregada de forma não bloqueante.
+- **Layout responsivo** adaptado a telas menores (incluindo ocultação do rótulo do botão de tema abaixo de `768px`).
+
+### Acessibilidade e performance
+- HTML5 semântico (`header`, `main`, `section`, `article`, `blockquote`, `footer`).
+- Link `skip-to-content`, classe `visually-hidden`, estados de foco centralizados (`:focus-visible`), `aria-pressed` no alternador de tema e `aria-live="polite"` no rótulo do tema.
+- Suporte a `prefers-reduced-motion` e `prefers-contrast: high`.
+- Animações de revelação com `IntersectionObserver` progressivo: blocos já visíveis no carregamento aparecem imediatamente, blocos abaixo da dobra revelam-se na rolagem, `will-change` é aplicado apenas durante animação ativa ou `:hover`, e há fallback automático para ausência de `IntersectionObserver` ou JS desabilitado.
+- Scripts clássicos com `defer` (compatíveis tanto com GitHub Pages quanto com abertura direta via `file://`).
+
+## Estrutura de arquivos
+
+```text
 individuacao-reflexoes-html-css-js/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml          # Validação de estrutura, sintaxe JS e HTML básico
+│       └── deploy.yml      # Deploy automático para GitHub Pages
 ├── src/
 │   ├── css/
-│   │   └── style.css       # Estilos e paletas de cores
+│   │   ├── tokens.css      # Variáveis :root, tema escuro, tipografia e espaçamentos
+│   │   ├── base.css        # Reset, foco acessível, skip-to-content e utilitários
+│   │   └── sections.css    # Header, hero, reflexões, rodapé e responsividade
 │   └── js/
-│       └── script.js       # Lógica de tema e animações
-├── index.html              # Estrutura e conteúdo
-├── .gitignore              # Ignora arquivos de IA e temporários
+│       ├── theme.js        # Tema claro/escuro, localStorage, matchMedia e theme-color
+│       ├── reveal.js       # IntersectionObserver com fallback e reduced-motion
+│       └── main.js         # Inicialização via DOMContentLoaded
+├── index.html              # Markup semântico e conteúdo das reflexões
+├── .gitignore              # Ignora arquivos temporários, IDEs e diretórios de IA
 ├── LICENSE                 # Licença MIT
-└── README.md               # Este arquivo
+└── README.md               # Documentação do projeto
 ```
 
-## 🚀 Como usar
+## Como executar
 
 ### Localmente
+
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/seu-usuario/individuacao-reflexoes-html-css-js.git
+   git clone https://github.com/danhpaiva/individuacao-reflexoes-html-css-js.git
    cd individuacao-reflexoes-html-css-js
    ```
+2. Abra `index.html` diretamente no navegador **ou** inicie um servidor HTTP local:
+   ```bash
+   # Python 3
+   python -m http.server 8000
 
-2. Abra o `index.html` diretamente no navegador:
-   - **Duplo clique** no arquivo, ou
-   - Use um servidor local:
-     ```bash
-     # Python 3
-     python -m http.server 8000
-     
-     # Node.js (npx)
-     npx serve
-     ```
-
-3. Acesse `http://localhost:8000` no navegador.
+   # Node.js
+   npx serve
+   ```
+3. Caso utilize servidor local, acesse `http://localhost:8000`.
 
 ### GitHub Pages
-Este site é compatível com GitHub Pages e funciona em subdiretórios:
 
-1. Faça push para o GitHub
-2. Vá em **Settings** → **Pages**
-3. Selecione a branch (`main` ou `develop`) e pasta raiz (`/`)
-4. Aguarde alguns minutos e acesse: `https://seu-usuario.github.io/individuacao-reflexoes-html-css-js/`
+O projeto utiliza exclusivamente caminhos relativos e já conta com workflow de publicação em `.github/workflows/deploy.yml`.
 
-## 🎨 Paletas de cores
+1. No repositório do GitHub, acesse **Settings → Pages**.
+2. Defina a fonte de publicação como **GitHub Actions**.
+3. Faça push para `main` ou `develop` (ou execute o workflow manualmente via `workflow_dispatch`).
 
-### Modo Claro - Esperança e Renovação
-Paleta inspirada na natureza, com tons verdes suaves que transmitem esperança, crescimento e renovação.
+URL padrão após o deploy: `https://danhpaiva.github.io/individuacao-reflexoes-html-css-js/`
 
-- Fundo: `#fafdf9` (branco esverdeado leve)
-- Fundo secundário: `#f0f7f4` (verde muito claro)
-- Texto: `#1e3a2f` (verde escuro natural)
-- Texto secundário: `#5a7c6e` (verde médio sereno)
-- Bordas: `#d4e5de` (verde claro suave)
-- Destaque: `#4a9d7f` (verde jade esperançoso)
-- Hover: `#3d8268` (jade escuro)
+## Paletas de cores
 
-### Modo Escuro - Calma e Esperança
-Paleta suave com tons verde-azulados que trazem leveza e esperança, sem o peso do preto puro.
+Os valores abaixo correspondem aos tokens definidos em `src/css/tokens.css`.
 
-- Fundo: `#1a2420` (verde escuro suave) com gradiente para `#0f1a16`
-- Fundo secundário: `#243329` (verde escuro médio)
-- Texto: `#e8f2ed` (branco esverdeado)
-- Texto secundário: `#a8c4b8` (verde claro suave)
-- Bordas: `#2d3f35` (verde escuro)
-- Destaque: `#6ec9a8` (verde água brilhante)
-- Hover: `#8dd9bd` (verde menta luminoso)
+### Modo Claro
 
-## 🧘 Reflexões incluídas
+| Token | Cor | Uso |
+| --- | --- | --- |
+| `--bg-color` | `#fafdf9` | Fundo principal |
+| `--bg-secondary` | `#f0f7f4` | Fundo secundário |
+| `--text-color` | `#1e3a2f` | Texto principal |
+| `--text-secondary` | `#5a7c6e` | Texto de apoio |
+| `--border-color` | `#d4e5de` | Bordas e divisores |
+| `--accent-color` | `#4a9d7f` | Destaque e `theme-color` |
+| `--accent-hover` | `#3d8268` | Estado hover de destaque |
+| `--accent-light` | `#e8f5f0` | Realce suave de blocos e botões |
+
+### Modo Escuro
+
+| Token | Cor | Uso |
+| --- | --- | --- |
+| `--bg-color` | `#1a2420` | Fundo principal (gradiente até `#0f1a16`) |
+| `--bg-secondary` | `#243329` | Fundo secundário |
+| `--text-color` | `#e8f2ed` | Texto principal |
+| `--text-secondary` | `#a8c4b8` | Texto de apoio |
+| `--border-color` | `#2d3f35` | Bordas e divisores |
+| `--accent-color` | `#6ec9a8` | Destaque |
+| `--accent-hover` | `#8dd9bd` | Estado hover de destaque |
+| `--accent-light` | `#1f3129` | Realce suave de blocos e botões |
+
+## Reflexões incluídas
 
 - Quem você se esforça para parecer?
 - E quem você teme ser?
 - O que você faz quando ninguém está olhando?
 - Quais partes de você nunca aparecem em público?
-- Sua carreira reflete quem você é — ou quem você acha que deveria ser?
+- Sua carreira reflete quem você é, ou quem você acha que deveria ser?
 - O que você consome para parecer interessante?
 - Você permite descanso sem produtividade?
-- Suas opiniões são realmente suas — ou emprestadas para pertencer?
+- Suas opiniões são realmente suas, ou emprestadas para pertencer?
 - Você consegue errar sem desmoronar?
 
-### Fechamento
-> Acolha as duas partes que vivem em você: a que quer brilhar e a que prefere se esconder. A persona e a sombra. Nenhuma delas é o problema.
+### Encerramento
 
-> Você não precisa ser perfeito — só inteiro.
+> Acolha as duas partes que vivem em você: a que quer brilhar e a que prefere se esconder. Nenhuma delas é o problema.
+>
+> Você não precisa ser perfeito. Só inteiro.
 
-## 🛠️ Personalização
+## Personalização
 
-### Alterar cores
-Edite as variáveis CSS no arquivo `src/css/style.css`:
+### Alterar cores e tokens
+Edite os tokens em `src/css/tokens.css`:
 
 ```css
 :root {
-  --bg-color: #f5f5f4;
-  --text-color: #292524;
-  --accent-color: #78716c;
-  /* ... */
+  --bg-color: #fafdf9;
+  --text-color: #1e3a2f;
+  --accent-color: #4a9d7f;
+}
+
+[data-theme="dark"] {
+  --bg-color: #1a2420;
+  --text-color: #e8f2ed;
+  --accent-color: #6ec9a8;
 }
 ```
 
 ### Adicionar novas reflexões
-No `index.html`, adicione novos blocos dentro de `<section class="reflections">`:
+Inclua um novo bloco dentro de `<section class="reflections">` em `index.html`:
 
 ```html
-<article class="reflection-block fade-in">
+<article class="reflection-block">
   <blockquote class="question">
     Sua nova pergunta aqui?
   </blockquote>
@@ -152,23 +178,19 @@ No `index.html`, adicione novos blocos dentro de `<section class="reflections">`
 ```
 
 ### Alterar tipografia
-Substitua as fontes do Google Fonts no `<head>` do `index.html` e atualize as variáveis no `src/css/style.css`:
+Substitua a importação do Google Fonts em `index.html` e ajuste `--font-serif` e `--font-sans` em `src/css/tokens.css`.
 
-```css
---font-serif: 'Sua-Fonte-Serif', serif;
---font-sans: 'Sua-Fonte-Sans', sans-serif;
-```
+## CI/CD
 
-## 📄 Licença
+- **CI** (`.github/workflows/ci.yml`): executado em `push` e `pull_request` nas branches `main` e `develop`; verifica presença dos arquivos obrigatórios, sintaxe JavaScript (`node --check`), estrutura básica do HTML, referências de assets e idioma `pt-BR`.
+- **Deploy** (`.github/workflows/deploy.yml`): publica o site estático automaticamente no GitHub Pages em `push` nas branches `main` e `develop`, ou sob demanda (`workflow_dispatch`).
 
-Este projeto é de código aberto e está disponível sob a licença MIT. Sinta-se livre para usar, modificar e distribuir.
+## Licença
 
-## 🙏 Créditos
+Distribuído sob a [Licença MIT](LICENSE). Copyright © 2026 Daniel Paiva.
 
-- **Conceito e conteúdo**: Inspirado pelo trabalho de [laetitia](https://www.youtube.com/@laetitia)
-- **Conceito junguiano**: Carl Gustav Jung (individuação, persona e sombra)
-- **Tipografia**: [Google Fonts](https://fonts.google.com/) (Cormorant Garamond e Inter)
+## Créditos
 
----
-
-**Feito com reflexão e código** ✨
+- **Inspiração**: vídeo [Você não é o centro do universo (e isso é libertador)](https://www.youtube.com/watch?v=oRYGzRXYNwg), de [laetitia](https://www.youtube.com/@laetitia).
+- **Base conceitual**: Carl Gustav Jung (individuação, persona e sombra).
+- **Tipografia**: [Google Fonts](https://fonts.google.com/) (`Lexend` e `Inter`).

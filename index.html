@@ -6,53 +6,52 @@
   <meta name="description" content="Reflexões sobre individuação, aceitação das partes que nos compõem e a libertação de não ser o centro do universo.">
   <meta name="theme-color" content="#4a9d7f">
   <title>Individuação: Reflexões sobre autoconhecimento</title>
-  
-  <!-- CSS Crítico Inline (previne FOUC) -->
+
+  <!-- Fundo coerente com o tema antes do paint (sem bloquear visibilidade) -->
   <style>
-    /* Aplica tema imediatamente antes do CSS carregar */
     html { background-color: #fafdf9; }
     html[data-theme="dark"] { background-color: #1a2420; }
-    body { 
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      color: #1e3a2f;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    html[data-theme="dark"] body { color: #e8f2ed; }
-    body.loaded { opacity: 1; }
-    
-    /* Previne flash de conteúdo sem estilo */
-    .reflection-block { opacity: 0; }
   </style>
-  
-  <!-- Script inline para aplicar tema ANTES de tudo (previne flash) -->
+
+  <!-- Aplica data-theme antes do primeiro paint -->
   <script>
-    (function() {
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      }
       document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', theme === 'dark' ? '#1a2420' : '#4a9d7f');
+      }
     })();
   </script>
-  
-  <!-- Preconnect para fontes (DNS lookup antecipado) -->
+
+  <!-- Preconnect e Google Fonts sem travar renderização -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
-  <!-- Preload CSS crítico -->
-  <link rel="preload" href="src/css/style.css" as="style">
-  
-  <!-- Carregamento assíncrono de fontes (não bloqueia renderização) -->
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'; this.onload=null;">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
-  
-  <link rel="stylesheet" href="src/css/style.css" onload="document.body.classList.add('loaded')">
+
+  <!-- Estilos modulares -->
+  <link rel="stylesheet" href="src/css/tokens.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/sections.css">
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Pular para o conteúdo principal</a>
-  
-  <header class="site-header" role="banner">
+
+  <header class="site-header">
     <h1 class="site-title">Individuação</h1>
     <button class="theme-toggle" aria-label="Alternar tema entre claro e escuro" aria-pressed="false" type="button">
       <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -73,12 +72,12 @@
     </button>
   </header>
 
-  <main class="main-content" id="main-content" role="main">
+  <main class="main-content" id="main-content">
     <section class="hero" aria-labelledby="hero-heading">
       <h2 id="hero-heading" class="visually-hidden">Introdução</h2>
       <p class="hero-text">Você não é o centro do universo. E isso é profundamente libertador.</p>
       <p class="hero-subtext">Reflexões sobre individuação, a jornada de integrar as diferentes faces que vivem em nós, e a beleza de ser inteiro em vez de perfeito.</p>
-      <a href="https://www.youtube.com/watch?v=example" target="_blank" rel="noopener noreferrer" class="hero-link">
+      <a href="https://www.youtube.com/watch?v=oRYGzRXYNwg" target="_blank" rel="noopener noreferrer" class="hero-link">
         Assista: <em>Você não é o centro do universo (e isso é libertador)</em> por laetitia
       </a>
       <div class="divider" role="separator" aria-hidden="true"></div>
@@ -86,67 +85,67 @@
 
     <section class="reflections" aria-labelledby="reflections-heading">
       <h2 id="reflections-heading" class="visually-hidden">Perguntas reflexivas</h2>
-      <article class="reflection-block fade-in">
+      <article class="reflection-block">
         <blockquote class="question">
           Quem você se esforça para parecer?
         </blockquote>
       </article>
 
-      <article class="reflection-block fade-in">
+      <article class="reflection-block">
         <blockquote class="question">
           E quem você teme ser?
         </blockquote>
       </article>
 
-      <article class="reflection-block fade-in">
+      <article class="reflection-block">
         <blockquote class="question">
           O que você faz quando ninguém está olhando?
         </blockquote>
       </article>
 
-      <article class="reflection-block fade-in">
+      <article class="reflection-block">
         <blockquote class="question">
           Quais partes de você nunca aparecem em público?
         </blockquote>
       </article>
 
-      <article class="reflection-block fade-in">
+      <article class="reflection-block">
         <blockquote class="question">
           Sua carreira reflete quem você é, ou quem você acha que deveria ser?
         </blockquote>
       </article>
 
-      <article class="reflection-block fade-in">
+      <article class="reflection-block">
         <blockquote class="question">
           O que você consome para parecer interessante?
         </blockquote>
       </article>
 
-      <article class="reflection-block fade-in">
+      <article class="reflection-block">
         <blockquote class="question">
           Você permite descanso sem produtividade?
         </blockquote>
       </article>
 
-      <article class="reflection-block fade-in">
+      <article class="reflection-block">
         <blockquote class="question">
           Suas opiniões são realmente suas, ou emprestadas para pertencer?
         </blockquote>
       </article>
 
-      <article class="reflection-block fade-in">
+      <article class="reflection-block">
         <blockquote class="question">
           Você consegue errar sem desmoronar?
         </blockquote>
       </article>
 
-      <article class="reflection-block fade-in">
+      <article class="reflection-block">
         <p class="closing-statement">
           Acolha as duas partes que vivem em você: a que quer brilhar e a que prefere se esconder. Nenhuma delas é o problema.
         </p>
       </article>
 
-      <article class="reflection-block fade-in">
+      <article class="reflection-block">
         <p class="closing-statement">
           Você não precisa ser perfeito. Só inteiro.
         </p>
@@ -159,10 +158,12 @@
       Inspirado pelo vídeo de <a href="https://www.youtube.com/@laetitia" target="_blank" rel="noopener noreferrer">laetitia</a>.
     </p>
     <p class="footer-text">
-      <a href="https://github.com/yourusername/individuacao-reflexoes-html-css-js" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+      <a href="https://github.com/danhpaiva/individuacao-reflexoes" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
     </p>
   </footer>
 
-  <script src="src/js/script.js" defer></script>
+  <script src="src/js/theme.js" defer></script>
+  <script src="src/js/reveal.js" defer></script>
+  <script src="src/js/main.js" defer></script>
 </body>
 </html>
