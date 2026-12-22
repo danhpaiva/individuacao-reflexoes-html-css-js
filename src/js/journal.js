@@ -6,6 +6,7 @@
   'use strict';
 
   var STORAGE_KEY = 'individuacao:journal:v1';
+  var SYNTHESIS_KEY = '_synthesis';
 
   function checkStorageAvailable() {
     try {
@@ -153,6 +154,8 @@
     var downloadBtn = document.querySelector('.js-download-journal');
     var clearAllBtn = document.querySelector('.js-clear-journal');
     var cancelClearBtn = document.querySelector('.js-cancel-clear');
+    var synthesisTextarea = document.getElementById('note-synthesis');
+    var synthesisStatus = document.querySelector('.synthesis-status');
 
     if (!canPersist && summaryPrivacy) {
       summaryPrivacy.textContent =
@@ -163,6 +166,7 @@
       var id = card.getAttribute('data-reflection-id');
       var numberEl = card.querySelector('.question-number');
       var questionEl = card.querySelector('.question');
+      var hintEl = card.querySelector('.question-hint-text');
       var actEl = card.closest('.act');
       var actTitleEl = actEl ? actEl.querySelector('.act-title') : null;
       var actLabelEl = actEl ? actEl.querySelector('.act-label') : null;
@@ -171,6 +175,7 @@
         id: id,
         number: numberEl ? numberEl.textContent.trim() : '',
         question: questionEl ? questionEl.textContent.trim() : '',
+        hint: hintEl ? hintEl.textContent.trim() : '',
         act: actLabelEl && actTitleEl
           ? actLabelEl.textContent.trim() + ' · ' + actTitleEl.textContent.trim()
           : '',
@@ -277,6 +282,7 @@
         return Boolean(entries[item.id] && entries[item.id].text.trim().length > 0);
       });
       var count = answered.length;
+      var hasSynthesis = Boolean(entries[SYNTHESIS_KEY] && entries[SYNTHESIS_KEY].text.trim().length > 0);
 
       if (headerCountLink && headerCountText) {
         headerCountLink.hidden = count === 0;
@@ -293,7 +299,7 @@
       }
 
       if (summaryActions) {
-        summaryActions.hidden = count === 0;
+        summaryActions.hidden = !(count > 0 || hasSynthesis);
       }
 
       if (!summaryList) {
@@ -367,6 +373,33 @@
       notifyListeners();
     }
 
+    function saveSynthesis() {
+      if (!synthesisTextarea) {
+        return;
+      }
+      var rawText = synthesisTextarea.value;
+      var trimmed = rawText.trim();
+
+      if (trimmed.length === 0) {
+        delete entries[SYNTHESIS_KEY];
+      } else {
+        entries[SYNTHESIS_KEY] = {
+          text: rawText,
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      var saved = persistEntries(entries, canPersist);
+      if (synthesisStatus) {
+        synthesisStatus.textContent = trimmed.length === 0
+          ? 'Sem síntese registrada ainda.'
+          : formatSavedStatus(entries[SYNTHESIS_KEY].updatedAt, saved);
+      }
+
+      syncSummary();
+      notifyListeners();
+    }
+
     function buildExportText() {
       var lines = [
         'Individuação — Reflexões pessoais',
@@ -389,6 +422,14 @@
         lines.push(entry.text.trim());
         lines.push('');
       });
+
+      var synthesis = entries[SYNTHESIS_KEY];
+      if (synthesis && synthesis.text.trim().length > 0) {
+        lines.push('── Minha síntese de hoje ──');
+        lines.push('');
+        lines.push(synthesis.text.trim());
+        lines.push('');
+      }
 
       return lines.join('\n').trim() + '\n';
     }
@@ -480,6 +521,39 @@
       }
     });
 
+    if (synthesisTextarea) {
+      var existingSynthesis = entries[SYNTHESIS_KEY];
+      if (existingSynthesis) {
+        synthesisTextarea.value = existingSynthesis.text;
+        autoResize(synthesisTextarea);
+        if (synthesisStatus) {
+          synthesisStatus.textContent = formatSavedStatus(existingSynthesis.updatedAt, canPersist);
+        }
+      }
+
+      synthesisTextarea.addEventListener('input', function () {
+        autoResize(synthesisTextarea);
+        if (synthesisStatus) {
+          synthesisStatus.textContent = 'Salvando...';
+        }
+        if (saveTimers[SYNTHESIS_KEY]) {
+          global.clearTimeout(saveTimers[SYNTHESIS_KEY]);
+        }
+        saveTimers[SYNTHESIS_KEY] = global.setTimeout(function () {
+          delete saveTimers[SYNTHESIS_KEY];
+          saveSynthesis();
+        }, 250);
+      });
+
+      synthesisTextarea.addEventListener('blur', function () {
+        if (saveTimers[SYNTHESIS_KEY]) {
+          global.clearTimeout(saveTimers[SYNTHESIS_KEY]);
+          delete saveTimers[SYNTHESIS_KEY];
+          saveSynthesis();
+        }
+      });
+    }
+
     if (startBtn) {
       startBtn.addEventListener('click', function () {
         openCardEditor(itemsMeta[0], { scroll: true, focus: true });
@@ -569,6 +643,14 @@
           syncCardState(item);
         });
 
+        if (synthesisTextarea) {
+          synthesisTextarea.value = '';
+          autoResize(synthesisTextarea);
+        }
+        if (synthesisStatus) {
+          synthesisStatus.textContent = 'Sem síntese registrada ainda.';
+        }
+
         resetClearConfirmation();
         syncSummary();
         notifyListeners();
@@ -611,6 +693,22 @@
         syncCardState(item);
       });
 
+      if (synthesisTextarea) {
+        var editingSynthesis =
+          Boolean(saveTimers[SYNTHESIS_KEY]) ||
+          document.activeElement === synthesisTextarea;
+        if (!editingSynthesis) {
+          var updatedSynthesis = entries[SYNTHESIS_KEY];
+          synthesisTextarea.value = updatedSynthesis ? updatedSynthesis.text : '';
+          autoResize(synthesisTextarea);
+          if (synthesisStatus) {
+            synthesisStatus.textContent = updatedSynthesis
+              ? formatSavedStatus(updatedSynthesis.updatedAt, canPersist)
+              : 'Sem síntese registrada ainda.';
+          }
+        }
+      }
+
       resetClearConfirmation();
       syncSummary();
       notifyListeners();
@@ -624,6 +722,7 @@
           id: item.id,
           number: item.number,
           question: item.question,
+          hint: item.hint,
           act: item.act
         };
       });

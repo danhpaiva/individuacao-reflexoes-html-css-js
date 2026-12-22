@@ -22,6 +22,8 @@
     var progressBar = dialog.querySelector('.focus-progress-bar');
     var numberEl = dialog.querySelector('.focus-number');
     var questionEl = dialog.querySelector('.focus-question');
+    var hintDetails = dialog.querySelector('.focus-hint');
+    var hintText = dialog.querySelector('.focus-hint-text');
     var textarea = dialog.querySelector('.focus-textarea');
     var textareaLabel = dialog.querySelector('.focus-textarea-label');
     var statusEl = dialog.querySelector('.focus-status');
@@ -112,6 +114,16 @@
       }
       if (questionEl) {
         questionEl.textContent = item.question;
+      }
+      if (hintDetails && hintText) {
+        if (item.hint) {
+          hintText.textContent = item.hint;
+          hintDetails.hidden = false;
+        } else {
+          hintText.textContent = '';
+          hintDetails.hidden = true;
+        }
+        hintDetails.open = false;
       }
       if (textareaLabel) {
         textareaLabel.textContent = 'Sua reflexão sobre: ' + item.question;
