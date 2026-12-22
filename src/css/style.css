@@ -296,6 +296,18 @@ body {
               transform var(--transition-smooth),
               background-color var(--transition-fast),
               box-shadow var(--transition-fast);
+  
+  /* Performance: isola camadas de pintura */
+  contain: layout style paint;
+  will-change: opacity, transform;
+}
+
+.reflection-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+  
+  /* Remove will-change após animação */
+  will-change: auto;
 }
 
 .reflection-block:hover {
@@ -307,11 +319,6 @@ body {
   outline: 3px solid var(--accent-color);
   outline-offset: 3px;
   border-radius: 12px;
-}
-
-.reflection-block.visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .question {

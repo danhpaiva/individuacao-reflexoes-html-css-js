@@ -17,26 +17,28 @@ function getInitialTheme() {
   return prefersDark ? 'dark' : 'light';
 }
 
-// Aplica o tema
+// Aplica o tema (com RAF para otimização)
 function applyTheme(theme) {
-  html.setAttribute('data-theme', theme);
-  
-  if (themeLabel) {
-    themeLabel.textContent = theme === 'dark' ? 'Escuro' : 'Claro';
-  }
-  
-  // Atualiza aria-pressed para acessibilidade
-  if (themeToggle) {
-    themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-  }
-  
-  // Atualiza meta theme-color
-  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-  if (metaThemeColor) {
-    metaThemeColor.setAttribute('content', theme === 'dark' ? '#1a2420' : '#4a9d7f');
-  }
-  
-  localStorage.setItem('theme', theme);
+  requestAnimationFrame(() => {
+    html.setAttribute('data-theme', theme);
+    
+    if (themeLabel) {
+      themeLabel.textContent = theme === 'dark' ? 'Escuro' : 'Claro';
+    }
+    
+    // Atualiza aria-pressed para acessibilidade
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    }
+    
+    // Atualiza meta theme-color
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', theme === 'dark' ? '#1a2420' : '#4a9d7f');
+    }
+    
+    localStorage.setItem('theme', theme);
+  });
 }
 
 // Alterna o tema
@@ -69,14 +71,18 @@ if (themeToggle) {
 
 const observerOptions = {
   root: null,
-  rootMargin: '0px 0px -100px 0px',
-  threshold: 0.1
+  rootMargin: '0px 0px -50px 0px',
+  threshold: 0.15
 };
 
-const observerCallback = (entries, observer) => {
+const observerCallback = (entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
+      // Use requestAnimationFrame para melhor performance
+      requestAnimationFrame(() => {
+        entry.target.classList.add('visible');
+      });
+      // Desconecta depois de observar (economiza recursos)
       observer.unobserve(entry.target);
     }
   });
@@ -84,7 +90,7 @@ const observerCallback = (entries, observer) => {
 
 const observer = new IntersectionObserver(observerCallback, observerOptions);
 
-// Observa todos os blocos de reflexão
+// Observa todos os blocos de reflexão (lazy)
 const reflectionBlocks = document.querySelectorAll('.reflection-block');
 reflectionBlocks.forEach(block => {
   observer.observe(block);
