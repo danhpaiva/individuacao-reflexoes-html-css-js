@@ -3,6 +3,8 @@
    ======================================== */
 
 :root {
+  color-scheme: light;
+
   /* Modo Claro - Paleta de esperança e renovação */
   --bg-color: #fafdf9;
   --bg-secondary: #f0f7f4;
@@ -45,6 +47,8 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
+
   /* Modo Escuro - Paleta suave com esperança */
   --bg-color: #1a2420;
   --bg-secondary: #243329;

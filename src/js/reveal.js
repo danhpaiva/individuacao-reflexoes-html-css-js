@@ -25,11 +25,16 @@
     element.classList.add('is-animating');
 
     var cleanupDone = false;
+    var fallbackTimer = null;
     var cleanup = function () {
       if (cleanupDone) {
         return;
       }
       cleanupDone = true;
+      if (fallbackTimer !== null) {
+        global.clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
       element.classList.remove('is-animating');
     };
 
@@ -46,7 +51,7 @@
     });
 
     // Garante remoção de will-change mesmo se transitionend não disparar
-    global.setTimeout(cleanup, 600);
+    fallbackTimer = global.setTimeout(cleanup, 600);
   }
 
   function initReveal() {

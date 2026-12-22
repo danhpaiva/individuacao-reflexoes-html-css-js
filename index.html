@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#4a9d7f">
   <title>Individuação: Reflexões sobre autoconhecimento</title>
 
-  <!-- Fundo coerente com o tema antes do paint (sem bloquear visibilidade) -->
+  <!-- CSS crítico mínimo inline: evita flash de tema/canvas sem requisição extra bloqueante -->
   <style>
-    html { background-color: #fafdf9; }
-    html[data-theme="dark"] { background-color: #1a2420; }
+    html { background-color: #fafdf9; color-scheme: light; }
+    html[data-theme="dark"] { background-color: #1a2420; color-scheme: dark; }
   </style>
 
-  <!-- Aplica data-theme antes do primeiro paint -->
+  <!-- Script crítico inline: aplica data-theme antes do primeiro paint sem bloquear rede -->
   <script>
     (function () {
       var theme = 'light';
