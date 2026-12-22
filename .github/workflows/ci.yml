@@ -37,6 +37,7 @@ jobs:
             "src/js/progress.js" \
             "src/js/reveal.js" \
             "src/js/journal.js" \
+            "src/js/focus.js" \
             "src/js/main.js"
           do
             if [ ! -f "$file" ]; then
@@ -54,6 +55,7 @@ jobs:
           node --check src/js/progress.js
           node --check src/js/reveal.js
           node --check src/js/journal.js
+          node --check src/js/focus.js
           node --check src/js/main.js
           echo "✅ JavaScript válido"
 
@@ -81,6 +83,7 @@ jobs:
             'src="src/js/progress.js"' \
             'src="src/js/reveal.js"' \
             'src="src/js/journal.js"' \
+            'src="src/js/focus.js"' \
             'src="src/js/main.js"'
           do
             if ! grep -q "$asset" index.html; then

@@ -59,7 +59,7 @@
         <span class="journal-count-dot" aria-hidden="true"></span>
         <span class="journal-count-text">0 / 9</span>
       </a>
-      <button class="theme-toggle" aria-label="Alternar tema entre claro e escuro" aria-pressed="false" type="button">
+      <button class="theme-toggle" aria-label="Tema claro ativo. Alternar para tema escuro" aria-pressed="false" type="button">
         <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -74,8 +74,9 @@
         <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
-        <span class="theme-label" aria-live="polite">Claro</span>
+        <span class="theme-label">Claro</span>
       </button>
+      <span class="visually-hidden theme-announcer" aria-live="polite"></span>
     </div>
     <div class="reading-progress" aria-hidden="true">
       <span class="reading-progress-bar"></span>
@@ -88,10 +89,15 @@
       <h2 id="hero-heading" class="hero-text">Você não é o centro do universo. E isso é profundamente libertador.</h2>
       <p class="hero-subtext">Reflexões sobre individuação, a jornada de integrar as diferentes faces que vivem em nós, e a beleza de ser inteiro em vez de perfeito.</p>
       <div class="hero-actions">
-        <a href="https://www.youtube.com/watch?v=oRYGzRXYNwg" target="_blank" rel="noopener noreferrer" class="hero-link">
-          Assista: <em>Você não é o centro do universo (e isso é libertador)</em> por laetitia
-          <span aria-hidden="true">↗</span>
-        </a>
+        <div class="hero-cta-row">
+          <button type="button" class="action-btn action-btn--primary js-open-focus" data-focus-start="q01" aria-haspopup="dialog">
+            Modo foco
+          </button>
+          <a href="https://www.youtube.com/watch?v=oRYGzRXYNwg" target="_blank" rel="noopener noreferrer" class="hero-link">
+            Assista: <em>Você não é o centro do universo (e isso é libertador)</em> por laetitia
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         <p class="hero-privacy">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -127,6 +133,7 @@
           </blockquote>
           <div class="reflection-controls">
             <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q01">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q01" aria-haspopup="dialog" aria-label="Abrir pergunta 01 no modo foco">Focar</button>
           </div>
           <div class="note-panel" id="panel-q01" hidden>
             <label for="note-q01" class="visually-hidden">Sua reflexão sobre: Quem você se esforça para parecer?</label>
@@ -148,6 +155,7 @@
           </blockquote>
           <div class="reflection-controls">
             <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q02">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q02" aria-haspopup="dialog" aria-label="Abrir pergunta 02 no modo foco">Focar</button>
           </div>
           <div class="note-panel" id="panel-q02" hidden>
             <label for="note-q02" class="visually-hidden">Sua reflexão sobre: E quem você teme ser?</label>
@@ -169,6 +177,7 @@
           </blockquote>
           <div class="reflection-controls">
             <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q03">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q03" aria-haspopup="dialog" aria-label="Abrir pergunta 03 no modo foco">Focar</button>
           </div>
           <div class="note-panel" id="panel-q03" hidden>
             <label for="note-q03" class="visually-hidden">Sua reflexão sobre: O que você faz quando ninguém está olhando?</label>
@@ -199,6 +208,7 @@
           </blockquote>
           <div class="reflection-controls">
             <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q04">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q04" aria-haspopup="dialog" aria-label="Abrir pergunta 04 no modo foco">Focar</button>
           </div>
           <div class="note-panel" id="panel-q04" hidden>
             <label for="note-q04" class="visually-hidden">Sua reflexão sobre: Quais partes de você nunca aparecem em público?</label>
@@ -220,6 +230,7 @@
           </blockquote>
           <div class="reflection-controls">
             <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q05">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q05" aria-haspopup="dialog" aria-label="Abrir pergunta 05 no modo foco">Focar</button>
           </div>
           <div class="note-panel" id="panel-q05" hidden>
             <label for="note-q05" class="visually-hidden">Sua reflexão sobre: Sua carreira reflete quem você é, ou quem você acha que deveria ser?</label>
@@ -241,6 +252,7 @@
           </blockquote>
           <div class="reflection-controls">
             <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q06">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q06" aria-haspopup="dialog" aria-label="Abrir pergunta 06 no modo foco">Focar</button>
           </div>
           <div class="note-panel" id="panel-q06" hidden>
             <label for="note-q06" class="visually-hidden">Sua reflexão sobre: O que você consome para parecer interessante?</label>
@@ -271,6 +283,7 @@
           </blockquote>
           <div class="reflection-controls">
             <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q07">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q07" aria-haspopup="dialog" aria-label="Abrir pergunta 07 no modo foco">Focar</button>
           </div>
           <div class="note-panel" id="panel-q07" hidden>
             <label for="note-q07" class="visually-hidden">Sua reflexão sobre: Você permite descanso sem produtividade?</label>
@@ -292,6 +305,7 @@
           </blockquote>
           <div class="reflection-controls">
             <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q08">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q08" aria-haspopup="dialog" aria-label="Abrir pergunta 08 no modo foco">Focar</button>
           </div>
           <div class="note-panel" id="panel-q08" hidden>
             <label for="note-q08" class="visually-hidden">Sua reflexão sobre: Suas opiniões são realmente suas, ou emprestadas para pertencer?</label>
@@ -313,6 +327,7 @@
           </blockquote>
           <div class="reflection-controls">
             <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q09">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q09" aria-haspopup="dialog" aria-label="Abrir pergunta 09 no modo foco">Focar</button>
           </div>
           <div class="note-panel" id="panel-q09" hidden>
             <label for="note-q09" class="visually-hidden">Sua reflexão sobre: Você consegue errar sem desmoronar?</label>
@@ -367,12 +382,42 @@
     </div>
   </main>
 
+  <div class="focus-mode" id="focus-mode" role="dialog" aria-modal="true" aria-labelledby="focus-question" hidden>
+    <div class="focus-backdrop" aria-hidden="true"></div>
+    <header class="focus-header">
+      <div class="focus-meta">
+        <span class="focus-act"></span>
+        <span class="focus-counter">01 / 09</span>
+      </div>
+      <button type="button" class="note-toggle js-focus-close">Fechar <span class="focus-key-hint" aria-hidden="true">Esc</span></button>
+      <div class="focus-progress" aria-hidden="true">
+        <span class="focus-progress-bar"></span>
+      </div>
+    </header>
+
+    <div class="focus-stage">
+      <span class="focus-number" aria-hidden="true">01</span>
+      <h2 id="focus-question" class="focus-question"></h2>
+      <div class="focus-editor">
+        <label for="focus-note-input" class="visually-hidden focus-textarea-label">Sua reflexão</label>
+        <textarea id="focus-note-input" class="note-textarea focus-textarea" rows="4" placeholder="Escreva com honestidade — só você vai ler isso."></textarea>
+        <p class="note-status focus-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <nav class="focus-footer" aria-label="Navegação entre perguntas">
+      <button type="button" class="action-btn js-focus-prev">← Anterior</button>
+      <div class="focus-dots" role="group" aria-label="Progresso das perguntas"></div>
+      <button type="button" class="action-btn action-btn--primary js-focus-next">Próxima →</button>
+    </nav>
+  </div>
+
   <footer class="site-footer">
     <p class="footer-text">
       Inspirado pelo vídeo de <a href="https://www.youtube.com/@laetitia" target="_blank" rel="noopener noreferrer">laetitia</a>.
     </p>
     <p class="footer-text">
-      <a href="https://github.com/danhpaiva/individuacao-reflexoes" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+      <a href="https://github.com/danhpaiva/individuacao-reflexoes-html-css-js" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
     </p>
   </footer>
 
@@ -380,6 +425,7 @@
   <script src="src/js/progress.js" defer></script>
   <script src="src/js/reveal.js" defer></script>
   <script src="src/js/journal.js" defer></script>
+  <script src="src/js/focus.js" defer></script>
   <script src="src/js/main.js" defer></script>
 </body>
 </html>

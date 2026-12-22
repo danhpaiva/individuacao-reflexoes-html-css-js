@@ -21,6 +21,10 @@
     if (global.IndividuacaoJournal && typeof global.IndividuacaoJournal.init === 'function') {
       global.IndividuacaoJournal.init();
     }
+
+    if (global.IndividuacaoFocus && typeof global.IndividuacaoFocus.init === 'function') {
+      global.IndividuacaoFocus.init();
+    }
   }
 
   if (document.readyState === 'loading') {

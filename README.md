@@ -49,7 +49,8 @@ O projeto oferece uma experiência de leitura editorial serena, com amplo respir
 - **Hero de abertura com presença**, luz ambiente sutil em CSS (gradientes radiais orgânicos sem imagens externas) e convite discreto para iniciar a leitura.
 - **Indicador de progresso de leitura** no topo do cabeçalho (`scaleX` via `requestAnimationFrame`).
 - **Jornada em 3 atos** (*Espelho e sombra*, *A superfície* e *Permitir-se inteiro*) com numeração editorial (`01`–`09`).
-- **Diário privado em `localStorage`**: campo de reflexão expansível por pergunta com salvamento automático, contador no cabeçalho e resumo final com opções de copiar, baixar `.txt` e limpar tudo (confirmação em duas etapas, sem `window.confirm`).
+- **Diário privado em `localStorage`**: campo de reflexão expansível por pergunta com salvamento automático (com horário), sincronização entre abas, contador no cabeçalho e resumo final com opções de copiar, baixar `.txt` e limpar tudo (confirmação em duas etapas, sem `window.confirm`).
+- **Modo Foco**: experiência em tela cheia exibindo uma pergunta por vez, com o mesmo diário sincronizado, indicadores de progresso clicáveis, foco aprisionado no diálogo e navegação por `←` / `→` e `Esc`.
 - **Arquitetura modular em CSS** separada em tokens (`tokens.css`), base (`base.css`) e seções (`sections.css`), carregados em paralelo sem `@import`.
 - **Dois temas alternáveis** (Claro e Escuro) com paletas suaves em tons de verde, persistência em `localStorage`, `color-scheme` nativo e respeito a `prefers-color-scheme`.
 - **Aplicação do tema antes do primeiro paint** via CSS/JS crítico mínimo inline no `<head>`, evitando flash visual sem requisições extras bloqueantes.
@@ -81,6 +82,7 @@ individuacao-reflexoes-html-css-js/
 │       ├── progress.js     # Barra de progresso de leitura no cabeçalho
 │       ├── reveal.js       # IntersectionObserver com fallback e reduced-motion
 │       ├── journal.js      # Diário privado, auto-save, resumo, exportação e limpeza
+│       ├── focus.js        # Modo foco em tela cheia com navegação por teclado
 │       └── main.js         # Inicialização via DOMContentLoaded
 ├── index.html              # Markup semântico e conteúdo das reflexões
 ├── .gitignore              # Ignora arquivos temporários, IDEs e diretórios de IA
@@ -113,7 +115,7 @@ O projeto utiliza exclusivamente caminhos relativos e já conta com workflow de 
 
 1. No repositório do GitHub, acesse **Settings → Pages**.
 2. Defina a fonte de publicação como **GitHub Actions**.
-3. Faça push para `main` ou `develop` (ou execute o workflow manualmente via `workflow_dispatch`).
+3. Faça push para `main` (ou execute o workflow manualmente via `workflow_dispatch`).
 
 URL padrão após o deploy: `https://danhpaiva.github.io/individuacao-reflexoes-html-css-js/`
 
@@ -206,7 +208,7 @@ Substitua a importação do Google Fonts em `index.html` e ajuste `--font-serif`
 ## CI/CD
 
 - **CI** (`.github/workflows/ci.yml`): executado em `push` e `pull_request` nas branches `main` e `develop`; verifica presença dos arquivos obrigatórios, sintaxe JavaScript (`node --check`), estrutura básica do HTML, referências de assets e idioma `pt-BR`.
-- **Deploy** (`.github/workflows/deploy.yml`): publica o site estático automaticamente no GitHub Pages em `push` nas branches `main` e `develop`, ou sob demanda (`workflow_dispatch`).
+- **Deploy** (`.github/workflows/deploy.yml`): publica o site estático automaticamente no GitHub Pages em `push` na branch `main`, ou sob demanda (`workflow_dispatch`).
 
 ## Licença
 

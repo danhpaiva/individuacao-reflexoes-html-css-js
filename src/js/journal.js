@@ -128,6 +128,17 @@
     var confirmTimer = null;
     var feedbackTimer = null;
     var isConfirmingClear = false;
+    var changeListeners = [];
+
+    function notifyListeners() {
+      changeListeners.forEach(function (fn) {
+        try {
+          fn();
+        } catch (e) {
+          // Evita que erro de um listener interrompa os demais
+        }
+      });
+    }
 
     var headerCountLink = document.querySelector('.journal-count-link');
     var headerCountText = document.querySelector('.journal-count-text');
@@ -353,6 +364,7 @@
 
       syncCardState(item);
       syncSummary();
+      notifyListeners();
     }
 
     function buildExportText() {
@@ -528,6 +540,7 @@
             cancelClearBtn.hidden = false;
           }
           confirmTimer = global.setTimeout(resetClearConfirmation, 5000);
+          showFeedback('Clique em "Confirmar limpeza" para apagar todas as anotações.');
           return;
         }
 
@@ -558,6 +571,7 @@
 
         resetClearConfirmation();
         syncSummary();
+        notifyListeners();
         showFeedback('Todas as anotações foram removidas deste navegador.');
       });
     }
@@ -599,9 +613,60 @@
 
       resetClearConfirmation();
       syncSummary();
+      notifyListeners();
     });
 
     syncSummary();
+
+    global.IndividuacaoJournal.getItems = function () {
+      return itemsMeta.map(function (item) {
+        return {
+          id: item.id,
+          number: item.number,
+          question: item.question,
+          act: item.act
+        };
+      });
+    };
+
+    global.IndividuacaoJournal.getEntry = function (id) {
+      return entries[id] ? { text: entries[id].text, updatedAt: entries[id].updatedAt } : null;
+    };
+
+    global.IndividuacaoJournal.setEntry = function (id, rawText) {
+      var targetItem = itemsMeta.find(function (item) {
+        return item.id === id;
+      });
+      if (!targetItem) {
+        return { statusText: '', hasNote: false };
+      }
+
+      if (saveTimers[id]) {
+        global.clearTimeout(saveTimers[id]);
+        delete saveTimers[id];
+      }
+
+      if (targetItem.textarea) {
+        targetItem.textarea.value = rawText;
+        autoResize(targetItem.textarea);
+      }
+
+      saveItem(targetItem);
+
+      var entry = entries[id];
+      return {
+        statusText: entry
+          ? formatSavedStatus(entry.updatedAt, canPersist)
+          : 'Nenhuma anotação salva nesta pergunta.',
+        hasNote: Boolean(entry)
+      };
+    };
+
+    global.IndividuacaoJournal.onChange = function (fn) {
+      if (typeof fn === 'function') {
+        changeListeners.push(fn);
+      }
+    };
   }
 
   global.IndividuacaoJournal = {

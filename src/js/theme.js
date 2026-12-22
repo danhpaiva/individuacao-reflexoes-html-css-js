@@ -53,8 +53,10 @@
   function applyTheme(theme, options) {
     var normalized = theme === 'dark' ? 'dark' : 'light';
     var persist = options && options.persist === true;
+    var announce = options && options.announce === true;
     var themeToggle = document.querySelector('.theme-toggle');
     var themeLabel = document.querySelector('.theme-label');
+    var announcer = document.querySelector('.theme-announcer');
 
     document.documentElement.setAttribute('data-theme', normalized);
 
@@ -64,6 +66,16 @@
 
     if (themeToggle) {
       themeToggle.setAttribute('aria-pressed', normalized === 'dark' ? 'true' : 'false');
+      themeToggle.setAttribute(
+        'aria-label',
+        normalized === 'dark'
+          ? 'Tema escuro ativo. Alternar para tema claro'
+          : 'Tema claro ativo. Alternar para tema escuro'
+      );
+    }
+
+    if (announcer && announce) {
+      announcer.textContent = normalized === 'dark' ? 'Tema escuro ativado.' : 'Tema claro ativado.';
     }
 
     updateMetaThemeColor(normalized);
@@ -75,7 +87,7 @@
 
   function toggleTheme() {
     var nextTheme = getCurrentTheme() === 'dark' ? 'light' : 'dark';
-    applyTheme(nextTheme, { persist: true });
+    applyTheme(nextTheme, { persist: true, announce: true });
   }
 
   function initTheme() {
