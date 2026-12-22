@@ -1,4 +1,4 @@
-# Individuação — Reflexões sobre autoconhecimento
+# Individuação: Reflexões sobre autoconhecimento
 
 [![Deploy](https://github.com/SEU-USUARIO/individuacao-reflexoes-html-css-js/actions/workflows/deploy.yml/badge.svg)](https://github.com/SEU-USUARIO/individuacao-reflexoes-html-css-js/actions/workflows/deploy.yml)
 [![CI](https://github.com/SEU-USUARIO/individuacao-reflexoes-html-css-js/actions/workflows/ci.yml/badge.svg)](https://github.com/SEU-USUARIO/individuacao-reflexoes-html-css-js/actions/workflows/ci.yml)

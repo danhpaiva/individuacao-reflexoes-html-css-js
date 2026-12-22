@@ -57,8 +57,14 @@ function toggleTheme() {
   }, 400);
 }
 
-// Inicializa o tema
-applyTheme(getInitialTheme());
+// Inicializa o tema (apenas atualiza elementos, tema já aplicado inline)
+const initialTheme = getInitialTheme();
+if (themeLabel) {
+  themeLabel.textContent = initialTheme === 'dark' ? 'Escuro' : 'Claro';
+}
+if (themeToggle) {
+  themeToggle.setAttribute('aria-pressed', initialTheme === 'dark' ? 'true' : 'false');
+}
 
 // Event listener para o botão
 if (themeToggle) {

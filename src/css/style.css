@@ -14,8 +14,8 @@
   --accent-light: #e8f5f0;
   
   /* Tipografia */
-  --font-serif: 'Lexend', sans-serif;
-  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   --text-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
