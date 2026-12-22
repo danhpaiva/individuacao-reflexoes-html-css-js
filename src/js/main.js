@@ -25,6 +25,10 @@
     if (global.IndividuacaoFocus && typeof global.IndividuacaoFocus.init === 'function') {
       global.IndividuacaoFocus.init();
     }
+
+    if (global.IndividuacaoBreath && typeof global.IndividuacaoBreath.init === 'function') {
+      global.IndividuacaoBreath.init();
+    }
   }
 
   if (document.readyState === 'loading') {

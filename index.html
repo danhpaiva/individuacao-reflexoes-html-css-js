@@ -352,6 +352,26 @@
             Você não precisa ser perfeito. Só inteiro.
           </p>
         </div>
+
+        <div class="breath-trigger-wrap">
+          <button type="button" class="action-btn js-breath-toggle" aria-expanded="false" aria-controls="breathing-panel">
+            Fazer uma pausa de respiração
+          </button>
+        </div>
+
+        <div class="breath-panel" id="breathing-panel" hidden>
+          <div class="breath-stage">
+            <div class="breath-circle" aria-hidden="true"></div>
+            <span class="breath-count" aria-hidden="true">4 · 4 · 6</span>
+          </div>
+          <p class="breath-phase">Pronto para começar</p>
+          <p class="breath-cycle">3 ciclos · ~42 segundos</p>
+          <span class="visually-hidden breath-announcer" aria-live="polite"></span>
+          <div class="breath-actions">
+            <button type="button" class="action-btn action-btn--primary js-breath-action">Iniciar pausa</button>
+            <button type="button" class="action-btn js-breath-close">Fechar</button>
+          </div>
+        </div>
       </section>
 
       <!-- DIÁRIO PRIVADO / RESUMO -->
@@ -379,6 +399,19 @@
           <p class="summary-feedback" aria-live="polite"></p>
         </div>
       </section>
+
+      <!-- NOTA DE CUIDADO E APOIO -->
+      <aside class="care-note" aria-labelledby="care-note-title">
+        <h2 id="care-note-title" class="care-note-title">Um cuidado antes de fechar</h2>
+        <p class="care-note-text">
+          Este é um caderno de reflexão — ele não substitui psicoterapia nem acompanhamento profissional. Pular uma pergunta ou parar no meio também faz parte do processo.
+        </p>
+        <p class="care-note-text">
+          Se alguma leitura despertar algo mais pesado, converse com alguém de confiança ou busque apoio gratuito e sigiloso no Brasil pelo
+          <a href="tel:188">CVV (ligue 188)</a> ou em
+          <a href="https://cvv.org.br/" target="_blank" rel="noopener noreferrer">cvv.org.br</a> (24h).
+        </p>
+      </aside>
     </div>
   </main>
 
@@ -426,6 +459,7 @@
   <script src="src/js/reveal.js" defer></script>
   <script src="src/js/journal.js" defer></script>
   <script src="src/js/focus.js" defer></script>
+  <script src="src/js/breath.js" defer></script>
   <script src="src/js/main.js" defer></script>
 </body>
 </html>

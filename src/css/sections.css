@@ -588,6 +588,145 @@
 }
 
 /* ========================================
+   PAUSA GUIADA DE RESPIRAÇÃO
+   ======================================== */
+
+.breath-trigger-wrap {
+  margin-top: var(--space-md);
+}
+
+.breath-panel {
+  max-width: 440px;
+  margin: var(--space-md) auto 0;
+  padding: var(--space-md) var(--space-sm);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  text-align: center;
+}
+
+.breath-panel[hidden] {
+  display: none;
+}
+
+.breath-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 168px;
+  height: 168px;
+  margin: 0 auto var(--space-sm);
+}
+
+.breath-circle {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-color);
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 72%);
+  opacity: 0.72;
+  transform: scale(0.92);
+  transition: transform var(--breath-duration, 4s) ease-in-out, opacity var(--breath-duration, 4s) ease-in-out;
+}
+
+.breath-circle.is-running {
+  will-change: transform, opacity;
+}
+
+.breath-circle.is-inhale,
+.breath-circle.is-hold {
+  transform: scale(1.42);
+  opacity: 1;
+}
+
+.breath-circle.is-exhale {
+  transform: scale(0.84);
+  opacity: 0.55;
+}
+
+.breath-count {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-color);
+}
+
+.breath-phase {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: var(--text-color);
+  margin-bottom: 0.2rem;
+}
+
+.breath-cycle {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.breath-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breath-circle {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ========================================
+   NOTA DE CUIDADO E APOIO
+   ======================================== */
+
+.care-note {
+  max-width: var(--max-width);
+  margin: var(--space-md) auto 0;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-color);
+  border-radius: var(--radius-md);
+  background-color: var(--accent-light);
+}
+
+.care-note-title {
+  margin-bottom: 0.55rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.care-note-text {
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.care-note-text + .care-note-text {
+  margin-top: 0.45rem;
+}
+
+.care-note-text a {
+  color: var(--accent-color);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.care-note-text a:hover {
+  color: var(--accent-hover);
+}
+
+/* ========================================
    RESUMO DO DIÁRIO
    ======================================== */
 
@@ -1091,6 +1230,8 @@ body.has-focus-open {
   .note-panel,
   .focus-trigger,
   .focus-mode,
+  .breath-trigger-wrap,
+  .breath-panel,
   .summary-actions,
   .summary-item-edit,
   .skip-to-content {

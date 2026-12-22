@@ -51,6 +51,7 @@ O projeto oferece uma experiência de leitura editorial serena, com amplo respir
 - **Jornada em 3 atos** (*Espelho e sombra*, *A superfície* e *Permitir-se inteiro*) com numeração editorial (`01`–`09`).
 - **Diário privado em `localStorage`**: campo de reflexão expansível por pergunta com salvamento automático (com horário), sincronização entre abas, contador no cabeçalho e resumo final com opções de copiar, baixar `.txt` e limpar tudo (confirmação em duas etapas, sem `window.confirm`).
 - **Modo Foco**: experiência em tela cheia exibindo uma pergunta por vez, com o mesmo diário sincronizado, indicadores de progresso clicáveis, foco aprisionado no diálogo e navegação por `←` / `→` e `Esc`.
+- **Pausa guiada de respiração (`4 · 4 · 6`) e nota de cuidado**: exercício opcional de encerramento (3 ciclos, ~42s, respeitando `prefers-reduced-motion`) e aviso acolhedor deixando claro que a página não substitui psicoterapia, com link para apoio gratuito (**CVV — 188 / cvv.org.br**).
 - **Arquitetura modular em CSS** separada em tokens (`tokens.css`), base (`base.css`) e seções (`sections.css`), carregados em paralelo sem `@import`.
 - **Dois temas alternáveis** (Claro e Escuro) com paletas suaves em tons de verde, persistência em `localStorage`, `color-scheme` nativo e respeito a `prefers-color-scheme`.
 - **Aplicação do tema antes do primeiro paint** via CSS/JS crítico mínimo inline no `<head>`, evitando flash visual sem requisições extras bloqueantes.
@@ -83,6 +84,7 @@ individuacao-reflexoes-html-css-js/
 │       ├── reveal.js       # IntersectionObserver com fallback e reduced-motion
 │       ├── journal.js      # Diário privado, auto-save, resumo, exportação e limpeza
 │       ├── focus.js        # Modo foco em tela cheia com navegação por teclado
+│       ├── breath.js       # Pausa guiada de respiração (4 · 4 · 6)
 │       └── main.js         # Inicialização via DOMContentLoaded
 ├── index.html              # Markup semântico e conteúdo das reflexões
 ├── .gitignore              # Ignora arquivos temporários, IDEs e diretórios de IA
