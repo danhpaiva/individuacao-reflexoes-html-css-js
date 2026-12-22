@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reflexões sobre individuação, aceitação das partes que nos compõem e a libertação de não ser o centro do universo.">
+  <meta name="theme-color" content="#2f785d">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232f785d'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23fafdf9' stroke-width='3'/%3E%3Cpath d='M32 16a16 16 0 0 1 0 32z' fill='%23fafdf9' opacity='0.85'/%3E%3C/svg%3E">
+  <title>Individuação: Reflexões sobre autoconhecimento</title>
+
+  <!-- CSS crítico mínimo inline: evita flash de tema/canvas sem requisição extra bloqueante -->
+  <style>
+    html { background-color: #fafdf9; color-scheme: light; }
+    html[data-theme="dark"] { background-color: #161f1c; color-scheme: dark; }
+  </style>
+
+  <!-- Script crítico inline: aplica data-theme antes do primeiro paint sem bloquear rede -->
+  <script>
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', theme === 'dark' ? '#1a2420' : '#2f785d');
+      }
+    })();
+  </script>
+
+  <!-- Preconnect e Google Fonts sem travar renderização -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'; this.onload=null;">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Estilos modulares -->
+  <link rel="stylesheet" href="src/css/tokens.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/sections.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <h1 class="site-title">Individuação</h1>
+    <div class="header-actions">
+      <a href="#meu-resumo" class="journal-count-link" hidden aria-label="Ver minhas reflexões salvas">
+        <span class="journal-count-dot" aria-hidden="true"></span>
+        <span class="journal-count-text">0 / 9</span>
+      </a>
+      <button class="theme-toggle" aria-label="Tema claro ativo. Alternar para tema escuro" aria-pressed="false" type="button">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="theme-label">Claro</span>
+      </button>
+      <span class="visually-hidden theme-announcer" aria-live="polite"></span>
+    </div>
+    <div class="reading-progress" aria-hidden="true">
+      <span class="reading-progress-bar"></span>
+    </div>
+  </header>
+
+  <main class="main-content" id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <p class="hero-eyebrow">Caderno de autoconhecimento</p>
+      <h2 id="hero-heading" class="hero-text">Você não é o centro do universo. E isso é profundamente libertador.</h2>
+      <p class="hero-subtext">Reflexões sobre individuação, a jornada de integrar as diferentes faces que vivem em nós, e a beleza de ser inteiro em vez de perfeito.</p>
+      <div class="hero-actions">
+        <div class="hero-cta-row">
+          <button type="button" class="action-btn action-btn--primary js-open-focus" data-focus-start="q01" aria-haspopup="dialog">
+            Modo foco
+          </button>
+          <a href="https://www.youtube.com/watch?v=oRYGzRXYNwg" target="_blank" rel="noopener noreferrer" class="hero-link">
+            Assista: <em>Você não é o centro do universo (e isso é libertador)</em> por laetitia
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="hero-privacy">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Escreva em cada pergunta — tudo fica salvo apenas neste navegador.
+        </p>
+      </div>
+      <a href="#ato-1" class="scroll-cue">
+        <span>Começar</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <div class="reflections">
+      <h2 class="visually-hidden">Perguntas reflexivas</h2>
+
+      <!-- ATO I -->
+      <section class="act" id="ato-1" aria-labelledby="act-1-title">
+        <header class="act-header">
+          <span class="act-label">Ato I</span>
+          <h3 id="act-1-title" class="act-title">Espelho e sombra</h3>
+          <p class="act-description">Entre a imagem que você sustenta e o que evita encarar.</p>
+        </header>
+
+        <article class="reflection-block" data-reflection-id="q01">
+          <div class="reflection-meta">
+            <span class="question-number" aria-hidden="true">01</span>
+            <span class="note-badge" hidden>Registrada</span>
+          </div>
+          <blockquote class="question">
+            Quem você se esforça para parecer?
+          </blockquote>
+          <div class="reflection-controls">
+            <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q01">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q01" aria-haspopup="dialog" aria-label="Abrir pergunta 01 no modo foco">Focar</button>
+          </div>
+          <div class="note-panel" id="panel-q01" hidden>
+            <label for="note-q01" class="visually-hidden">Sua reflexão sobre: Quem você se esforça para parecer?</label>
+            <textarea id="note-q01" class="note-textarea" rows="4" placeholder="Escreva com honestidade — só você vai ler isso."></textarea>
+            <div class="note-footer">
+              <span class="note-status" aria-live="polite">Nenhuma anotação salva nesta pergunta.</span>
+              <button type="button" class="note-clear-single" hidden>Apagar nota</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reflection-block" data-reflection-id="q02">
+          <div class="reflection-meta">
+            <span class="question-number" aria-hidden="true">02</span>
+            <span class="note-badge" hidden>Registrada</span>
+          </div>
+          <blockquote class="question">
+            E quem você teme ser?
+          </blockquote>
+          <div class="reflection-controls">
+            <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q02">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q02" aria-haspopup="dialog" aria-label="Abrir pergunta 02 no modo foco">Focar</button>
+          </div>
+          <div class="note-panel" id="panel-q02" hidden>
+            <label for="note-q02" class="visually-hidden">Sua reflexão sobre: E quem você teme ser?</label>
+            <textarea id="note-q02" class="note-textarea" rows="4" placeholder="Escreva com honestidade — só você vai ler isso."></textarea>
+            <div class="note-footer">
+              <span class="note-status" aria-live="polite">Nenhuma anotação salva nesta pergunta.</span>
+              <button type="button" class="note-clear-single" hidden>Apagar nota</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reflection-block" data-reflection-id="q03">
+          <div class="reflection-meta">
+            <span class="question-number" aria-hidden="true">03</span>
+            <span class="note-badge" hidden>Registrada</span>
+          </div>
+          <blockquote class="question">
+            O que você faz quando ninguém está olhando?
+          </blockquote>
+          <div class="reflection-controls">
+            <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q03">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q03" aria-haspopup="dialog" aria-label="Abrir pergunta 03 no modo foco">Focar</button>
+          </div>
+          <div class="note-panel" id="panel-q03" hidden>
+            <label for="note-q03" class="visually-hidden">Sua reflexão sobre: O que você faz quando ninguém está olhando?</label>
+            <textarea id="note-q03" class="note-textarea" rows="4" placeholder="Escreva com honestidade — só você vai ler isso."></textarea>
+            <div class="note-footer">
+              <span class="note-status" aria-live="polite">Nenhuma anotação salva nesta pergunta.</span>
+              <button type="button" class="note-clear-single" hidden>Apagar nota</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ATO II -->
+      <section class="act" id="ato-2" aria-labelledby="act-2-title">
+        <header class="act-header">
+          <span class="act-label">Ato II</span>
+          <h3 id="act-2-title" class="act-title">A superfície</h3>
+          <p class="act-description">O espaço entre o que fica guardado e o que vira papel social.</p>
+        </header>
+
+        <article class="reflection-block" data-reflection-id="q04">
+          <div class="reflection-meta">
+            <span class="question-number" aria-hidden="true">04</span>
+            <span class="note-badge" hidden>Registrada</span>
+          </div>
+          <blockquote class="question">
+            Quais partes de você nunca aparecem em público?
+          </blockquote>
+          <div class="reflection-controls">
+            <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q04">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q04" aria-haspopup="dialog" aria-label="Abrir pergunta 04 no modo foco">Focar</button>
+          </div>
+          <div class="note-panel" id="panel-q04" hidden>
+            <label for="note-q04" class="visually-hidden">Sua reflexão sobre: Quais partes de você nunca aparecem em público?</label>
+            <textarea id="note-q04" class="note-textarea" rows="4" placeholder="Escreva com honestidade — só você vai ler isso."></textarea>
+            <div class="note-footer">
+              <span class="note-status" aria-live="polite">Nenhuma anotação salva nesta pergunta.</span>
+              <button type="button" class="note-clear-single" hidden>Apagar nota</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reflection-block" data-reflection-id="q05">
+          <div class="reflection-meta">
+            <span class="question-number" aria-hidden="true">05</span>
+            <span class="note-badge" hidden>Registrada</span>
+          </div>
+          <blockquote class="question">
+            Sua carreira reflete quem você é, ou quem você acha que deveria ser?
+          </blockquote>
+          <div class="reflection-controls">
+            <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q05">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q05" aria-haspopup="dialog" aria-label="Abrir pergunta 05 no modo foco">Focar</button>
+          </div>
+          <div class="note-panel" id="panel-q05" hidden>
+            <label for="note-q05" class="visually-hidden">Sua reflexão sobre: Sua carreira reflete quem você é, ou quem você acha que deveria ser?</label>
+            <textarea id="note-q05" class="note-textarea" rows="4" placeholder="Escreva com honestidade — só você vai ler isso."></textarea>
+            <div class="note-footer">
+              <span class="note-status" aria-live="polite">Nenhuma anotação salva nesta pergunta.</span>
+              <button type="button" class="note-clear-single" hidden>Apagar nota</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reflection-block" data-reflection-id="q06">
+          <div class="reflection-meta">
+            <span class="question-number" aria-hidden="true">06</span>
+            <span class="note-badge" hidden>Registrada</span>
+          </div>
+          <blockquote class="question">
+            O que você consome para parecer interessante?
+          </blockquote>
+          <div class="reflection-controls">
+            <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q06">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q06" aria-haspopup="dialog" aria-label="Abrir pergunta 06 no modo foco">Focar</button>
+          </div>
+          <div class="note-panel" id="panel-q06" hidden>
+            <label for="note-q06" class="visually-hidden">Sua reflexão sobre: O que você consome para parecer interessante?</label>
+            <textarea id="note-q06" class="note-textarea" rows="4" placeholder="Escreva com honestidade — só você vai ler isso."></textarea>
+            <div class="note-footer">
+              <span class="note-status" aria-live="polite">Nenhuma anotação salva nesta pergunta.</span>
+              <button type="button" class="note-clear-single" hidden>Apagar nota</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ATO III -->
+      <section class="act" id="ato-3" aria-labelledby="act-3-title">
+        <header class="act-header">
+          <span class="act-label">Ato III</span>
+          <h3 id="act-3-title" class="act-title">Permitir-se inteiro</h3>
+          <p class="act-description">Soltar a cobrança de performar certeza, ritmo e perfeição.</p>
+        </header>
+
+        <article class="reflection-block" data-reflection-id="q07">
+          <div class="reflection-meta">
+            <span class="question-number" aria-hidden="true">07</span>
+            <span class="note-badge" hidden>Registrada</span>
+          </div>
+          <blockquote class="question">
+            Você permite descanso sem produtividade?
+          </blockquote>
+          <div class="reflection-controls">
+            <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q07">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q07" aria-haspopup="dialog" aria-label="Abrir pergunta 07 no modo foco">Focar</button>
+          </div>
+          <div class="note-panel" id="panel-q07" hidden>
+            <label for="note-q07" class="visually-hidden">Sua reflexão sobre: Você permite descanso sem produtividade?</label>
+            <textarea id="note-q07" class="note-textarea" rows="4" placeholder="Escreva com honestidade — só você vai ler isso."></textarea>
+            <div class="note-footer">
+              <span class="note-status" aria-live="polite">Nenhuma anotação salva nesta pergunta.</span>
+              <button type="button" class="note-clear-single" hidden>Apagar nota</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reflection-block" data-reflection-id="q08">
+          <div class="reflection-meta">
+            <span class="question-number" aria-hidden="true">08</span>
+            <span class="note-badge" hidden>Registrada</span>
+          </div>
+          <blockquote class="question">
+            Suas opiniões são realmente suas, ou emprestadas para pertencer?
+          </blockquote>
+          <div class="reflection-controls">
+            <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q08">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q08" aria-haspopup="dialog" aria-label="Abrir pergunta 08 no modo foco">Focar</button>
+          </div>
+          <div class="note-panel" id="panel-q08" hidden>
+            <label for="note-q08" class="visually-hidden">Sua reflexão sobre: Suas opiniões são realmente suas, ou emprestadas para pertencer?</label>
+            <textarea id="note-q08" class="note-textarea" rows="4" placeholder="Escreva com honestidade — só você vai ler isso."></textarea>
+            <div class="note-footer">
+              <span class="note-status" aria-live="polite">Nenhuma anotação salva nesta pergunta.</span>
+              <button type="button" class="note-clear-single" hidden>Apagar nota</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reflection-block" data-reflection-id="q09">
+          <div class="reflection-meta">
+            <span class="question-number" aria-hidden="true">09</span>
+            <span class="note-badge" hidden>Registrada</span>
+          </div>
+          <blockquote class="question">
+            Você consegue errar sem desmoronar?
+          </blockquote>
+          <div class="reflection-controls">
+            <button type="button" class="note-toggle" aria-expanded="false" aria-controls="panel-q09">Escrever para mim</button>
+            <button type="button" class="focus-trigger js-open-focus" data-focus-start="q09" aria-haspopup="dialog" aria-label="Abrir pergunta 09 no modo foco">Focar</button>
+          </div>
+          <div class="note-panel" id="panel-q09" hidden>
+            <label for="note-q09" class="visually-hidden">Sua reflexão sobre: Você consegue errar sem desmoronar?</label>
+            <textarea id="note-q09" class="note-textarea" rows="4" placeholder="Escreva com honestidade — só você vai ler isso."></textarea>
+            <div class="note-footer">
+              <span class="note-status" aria-live="polite">Nenhuma anotação salva nesta pergunta.</span>
+              <button type="button" class="note-clear-single" hidden>Apagar nota</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ENCERRAMENTO -->
+      <section class="closing" aria-label="Encerramento">
+        <div class="closing-block">
+          <p class="closing-statement">
+            Acolha as duas partes que vivem em você: a que quer brilhar e a que prefere se esconder. Nenhuma delas é o problema.
+          </p>
+        </div>
+        <div class="closing-block">
+          <p class="closing-statement closing-statement--final">
+            Você não precisa ser perfeito. Só inteiro.
+          </p>
+        </div>
+
+        <div class="breath-trigger-wrap">
+          <button type="button" class="action-btn js-breath-toggle" aria-expanded="false" aria-controls="breathing-panel">
+            Fazer uma pausa de respiração
+          </button>
+        </div>
+
+        <div class="breath-panel" id="breathing-panel" hidden>
+          <div class="breath-stage">
+            <div class="breath-circle" aria-hidden="true"></div>
+            <span class="breath-count" aria-hidden="true">4 · 4 · 6</span>
+          </div>
+          <p class="breath-phase">Pronto para começar</p>
+          <p class="breath-cycle">3 ciclos · ~42 segundos</p>
+          <span class="visually-hidden breath-announcer" aria-live="polite"></span>
+          <div class="breath-actions">
+            <button type="button" class="action-btn action-btn--primary js-breath-action">Iniciar pausa</button>
+            <button type="button" class="action-btn js-breath-close">Fechar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIÁRIO PRIVADO / RESUMO -->
+      <section class="journal-summary" id="meu-resumo" aria-labelledby="summary-heading">
+        <div class="summary-header">
+          <h2 id="summary-heading" class="summary-title">Seu diário privado</h2>
+          <span class="summary-counter" aria-live="polite">0 de 9 reflexões registradas</span>
+        </div>
+        <p class="summary-privacy">
+          Nada do que você escreve é enviado para servidores. Tudo permanece armazenado localmente neste navegador.
+        </p>
+
+        <div class="summary-empty">
+          <p>Você ainda não registrou nenhuma anotação. Não precisa responder tudo — escolha uma pergunta que ecoe hoje.</p>
+          <button type="button" class="action-btn action-btn--primary js-start-journal">Começar pela primeira</button>
+        </div>
+
+        <ol class="summary-list" hidden></ol>
+
+        <div class="summary-actions" hidden>
+          <button type="button" class="action-btn action-btn--primary js-download-journal">Baixar .txt</button>
+          <button type="button" class="action-btn js-copy-journal">Copiar texto</button>
+          <button type="button" class="action-btn js-cancel-clear" hidden>Cancelar</button>
+          <button type="button" class="action-btn action-btn--danger js-clear-journal">Limpar tudo</button>
+          <p class="summary-feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- NOTA DE CUIDADO E APOIO -->
+      <aside class="care-note" aria-labelledby="care-note-title">
+        <h2 id="care-note-title" class="care-note-title">Um cuidado antes de fechar</h2>
+        <p class="care-note-text">
+          Este é um caderno de reflexão — ele não substitui psicoterapia nem acompanhamento profissional. Pular uma pergunta ou parar no meio também faz parte do processo.
+        </p>
+        <p class="care-note-text">
+          Se alguma leitura despertar algo mais pesado, converse com alguém de confiança ou busque apoio gratuito e sigiloso no Brasil pelo
+          <a href="tel:188">CVV (ligue 188)</a> ou em
+          <a href="https://cvv.org.br/" target="_blank" rel="noopener noreferrer">cvv.org.br</a> (24h).
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <div class="focus-mode" id="focus-mode" role="dialog" aria-modal="true" aria-labelledby="focus-question" hidden>
+    <div class="focus-backdrop" aria-hidden="true"></div>
+    <header class="focus-header">
+      <div class="focus-meta">
+        <span class="focus-act"></span>
+        <span class="focus-counter">01 / 09</span>
+      </div>
+      <button type="button" class="note-toggle js-focus-close">Fechar <span class="focus-key-hint" aria-hidden="true">Esc</span></button>
+      <div class="focus-progress" aria-hidden="true">
+        <span class="focus-progress-bar"></span>
+      </div>
+    </header>
+
+    <div class="focus-stage">
+      <span class="focus-number" aria-hidden="true">01</span>
+      <h2 id="focus-question" class="focus-question"></h2>
+      <div class="focus-editor">
+        <label for="focus-note-input" class="visually-hidden focus-textarea-label">Sua reflexão</label>
+        <textarea id="focus-note-input" class="note-textarea focus-textarea" rows="4" placeholder="Escreva com honestidade — só você vai ler isso."></textarea>
+        <p class="note-status focus-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <nav class="focus-footer" aria-label="Navegação entre perguntas">
+      <button type="button" class="action-btn js-focus-prev">← Anterior</button>
+      <div class="focus-dots" role="group" aria-label="Progresso das perguntas"></div>
+      <button type="button" class="action-btn action-btn--primary js-focus-next">Próxima →</button>
+    </nav>
+  </div>
+
+  <footer class="site-footer">
+    <p class="footer-text">
+      Inspirado pelo vídeo de <a href="https://www.youtube.com/@laetitia" target="_blank" rel="noopener noreferrer">laetitia</a>.
+    </p>
+    <p class="footer-text">
+      <a href="https://github.com/danhpaiva/individuacao-reflexoes-html-css-js" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+    </p>
+  </footer>
+
+  <script src="src/js/theme.js" defer></script>
+  <script src="src/js/progress.js" defer></script>
+  <script src="src/js/reveal.js" defer></script>
+  <script src="src/js/journal.js" defer></script>
+  <script src="src/js/focus.js" defer></script>
+  <script src="src/js/breath.js" defer></script>
+  <script src="src/js/main.js" defer></script>
+</body>
+</html>
