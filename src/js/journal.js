@@ -87,6 +87,32 @@
     }
   }
 
+  function formatTime(isoString) {
+    if (!isoString) {
+      return '';
+    }
+    var date = new Date(isoString);
+    if (isNaN(date.getTime())) {
+      return '';
+    }
+    try {
+      return new Intl.DateTimeFormat('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(date);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function formatSavedStatus(isoString, persisted) {
+    var time = formatTime(isoString);
+    var suffix = time ? ' · ' + time : '';
+    return persisted
+      ? 'Salvo neste navegador' + suffix + '.'
+      : 'Salvo nesta sessão (armazenamento indisponível)' + suffix + '.';
+  }
+
   function initJournal() {
     var cards = Array.prototype.slice.call(
       document.querySelectorAll('.reflection-block[data-reflection-id]')
@@ -321,9 +347,7 @@
         if (trimmed.length === 0) {
           item.status.textContent = 'Nenhuma anotação salva nesta pergunta.';
         } else {
-          item.status.textContent = saved
-            ? 'Salvo neste navegador.'
-            : 'Salvo nesta sessão (armazenamento indisponível).';
+          item.status.textContent = formatSavedStatus(entries[item.id].updatedAt, saved);
         }
       }
 
@@ -380,7 +404,7 @@
       if (existing && item.textarea) {
         item.textarea.value = existing.text;
         if (item.status) {
-          item.status.textContent = 'Salvo neste navegador.';
+          item.status.textContent = formatSavedStatus(existing.updatedAt, canPersist);
         }
       }
       syncCardState(item);
@@ -541,6 +565,41 @@
     if (cancelClearBtn) {
       cancelClearBtn.addEventListener('click', resetClearConfirmation);
     }
+
+    // Sincroniza anotações entre abas sem interromper um campo em edição ativa
+    global.addEventListener('storage', function (event) {
+      if (event.key !== STORAGE_KEY && event.key !== null) {
+        return;
+      }
+
+      var fresh = loadEntries(canPersist);
+      entries = fresh;
+
+      itemsMeta.forEach(function (item) {
+        var isEditing =
+          Boolean(saveTimers[item.id]) ||
+          (item.textarea && document.activeElement === item.textarea);
+
+        if (isEditing) {
+          return;
+        }
+
+        var updated = entries[item.id];
+        if (item.textarea) {
+          item.textarea.value = updated ? updated.text : '';
+          autoResize(item.textarea);
+        }
+        if (item.status) {
+          item.status.textContent = updated
+            ? formatSavedStatus(updated.updatedAt, canPersist)
+            : 'Nenhuma anotação salva nesta pergunta.';
+        }
+        syncCardState(item);
+      });
+
+      resetClearConfirmation();
+      syncSummary();
+    });
 
     syncSummary();
   }

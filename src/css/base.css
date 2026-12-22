@@ -44,6 +44,12 @@ body::before {
   transition: opacity var(--transition-smooth);
 }
 
+/* Compensa cabeçalho fixo ao navegar por âncoras */
+main[id],
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
 /* Foco acessível centralizado */
 :focus-visible {
   outline: 3px solid var(--accent-color);

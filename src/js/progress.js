@@ -11,27 +11,42 @@
       return;
     }
 
+    var maxScroll = 0;
     var ticking = false;
 
-    var update = function () {
+    var render = function () {
       ticking = false;
       var scrollTop = global.pageYOffset || document.documentElement.scrollTop || 0;
-      var scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      var ratio = scrollHeight > 0 ? Math.min(Math.max(scrollTop / scrollHeight, 0), 1) : 0;
+      var ratio = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
       bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    };
+
+    var measureAndRender = function () {
+      maxScroll = Math.max(
+        document.documentElement.scrollHeight - document.documentElement.clientHeight,
+        0
+      );
+      render();
     };
 
     var schedule = function () {
       if (!ticking) {
         ticking = true;
-        global.requestAnimationFrame(update);
+        global.requestAnimationFrame(render);
       }
     };
 
     global.addEventListener('scroll', schedule, { passive: true });
-    global.addEventListener('resize', schedule, { passive: true });
-    global.addEventListener('load', update, { once: true });
-    update();
+    global.addEventListener('resize', measureAndRender, { passive: true });
+    global.addEventListener('load', measureAndRender, { once: true });
+
+    // Atualiza o cache quando seções expandem/contraem (ex.: diário aberto)
+    if (typeof global.ResizeObserver === 'function' && document.body) {
+      var resizeObserver = new global.ResizeObserver(measureAndRender);
+      resizeObserver.observe(document.body);
+    }
+
+    measureAndRender();
   }
 
   global.IndividuacaoProgress = {

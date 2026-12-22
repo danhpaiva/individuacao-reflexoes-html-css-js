@@ -7,7 +7,7 @@
 
   var STORAGE_KEY = 'theme';
   var THEME_COLORS = {
-    light: '#4a9d7f',
+    light: '#2f785d',
     dark: '#1a2420'
   };
 
@@ -101,6 +101,14 @@
         mediaQuery.addListener(handleChange);
       }
     }
+
+    // Sincroniza mudança de tema entre abas abertas
+    global.addEventListener('storage', function (event) {
+      if (event.key === STORAGE_KEY || event.key === null) {
+        var next = getSavedTheme() || getSystemTheme();
+        applyTheme(next, { persist: false });
+      }
+    });
   }
 
   global.IndividuacaoTheme = {

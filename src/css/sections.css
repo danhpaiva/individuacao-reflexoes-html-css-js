@@ -488,9 +488,10 @@
 }
 
 .note-textarea:focus {
-  outline: none;
   border-color: var(--accent-color);
-  box-shadow: 0 0 0 3px var(--accent-light);
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--accent-light);
 }
 
 .note-footer {
@@ -743,6 +744,10 @@
   border-color: var(--danger-color);
   background-color: var(--danger-color);
   color: #ffffff;
+}
+
+[data-theme="dark"] .action-btn--danger.is-confirming {
+  color: #0e1613;
 }
 
 .summary-feedback {
